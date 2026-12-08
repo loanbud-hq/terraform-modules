@@ -5,6 +5,21 @@ Terraform modules used by LoanBud infrastructure.
 - `terraform-aws-static-website`: S3 + CloudFront static site. A response headers policy can be set per ordered cache behaviour.
 - `terraform-aws-s3`: S3 bucket, used by the static website module.
 
+The modules below are unchanged copies of the external registry versions LoanBud ran before. Only their nested module sources point at sibling directories here.
+
+- `terraform-aws-eks-cluster`: EKS cluster, with its node group, Fargate profile, EFS and logging sub-modules.
+- `terraform-aws-eks-cloudwatch-logging-fargate`: CloudWatch logging for Fargate pods.
+- `terraform-aws-eks-datadog-rbac`: Kubernetes RBAC for the Datadog agent.
+- `terraform-aws-eks-efs`: EFS file system and CSI driver for EKS.
+- `terraform-aws-eks-fargate-profile`: EKS Fargate profile.
+- `terraform-aws-eks-managed-node-group`: EKS managed node group.
+- `terraform-aws-eks-service`: IAM role, service account and namespace wiring for a service on EKS.
+- `terraform-aws-helm-aws-lb-controller`: AWS Load Balancer Controller Helm release and its IAM role.
+- `terraform-aws-helm-datadog`: Datadog agent Helm release for EKS.
+- `terraform-kubernetes-helm-reloader`: Reloader Helm release.
+- `terraform-aws-vpc`: VPC, subnets and NAT.
+- `terraform-aws-security-group`: Security group.
+
 Consume a module by commit SHA, not by tag or branch:
 
 ```hcl
