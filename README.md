@@ -30,6 +30,10 @@ The modules below are unchanged copies of the external registry versions LoanBud
 - `terraform-datadog-notification-rules`: Datadog notification rules.
 - `terraform-datadog-service-monitor`: Datadog monitors for services.
 - `terraform-aws-health-notification`: AWS Health events to Slack, email or SNS.
+- `terraform-aws-acm`: ACM certificate with Route53 DNS validation.
+- `terraform-aws-route53`: Route53 zone and records.
+- `terraform-aws-amplify`: Amplify app, branches and domain.
+- `terraform-aws-openvpn`: OpenVPN server for VPC access.
 
 Consume a module by commit SHA, not by tag or branch:
 
