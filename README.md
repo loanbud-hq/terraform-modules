@@ -34,6 +34,13 @@ The modules below are unchanged copies of the external registry versions LoanBud
 - `terraform-aws-route53`: Route53 zone and records.
 - `terraform-aws-amplify`: Amplify app, branches and domain.
 - `terraform-aws-openvpn`: OpenVPN server for VPC access.
+- `terraform-github-actions`: GitHub Actions secrets and variables for a repository.
+- `terraform-github-action-secrets`: GitHub Actions secrets.
+- `terraform-github-action-variables`: GitHub Actions variables.
+- `terraform-aws-github-oidc`: GitHub OIDC provider and IAM role for GitHub Actions.
+- `terraform-aws-oidc-provider`: IAM OIDC identity provider.
+- `terraform-aws-eks-access-entry`: EKS access entries.
+- `terraform-aws-helm-argocd`: Argo CD Helm release, with an argocd-project sub-module.
 
 Consume a module by commit SHA, not by tag or branch:
 
