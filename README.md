@@ -23,6 +23,13 @@ The modules below are unchanged copies of the external registry versions LoanBud
 - `terraform-aws-elasticache`: ElastiCache cluster.
 - `terraform-aws-sqs`: SQS queue with dead-letter queue.
 - `terraform-aws-ecr`: ECR repository.
+- `terraform-datadog-aws-integration`: Datadog AWS integration.
+- `terraform-datadog-aws-monitor`: Datadog monitors for AWS services.
+- `terraform-datadog-monitors`: Generic Datadog monitors, used by the other monitor modules.
+- `terraform-datadog-mono-monitor`: Standalone Datadog monitors (HTTP checks, Kubernetes).
+- `terraform-datadog-notification-rules`: Datadog notification rules.
+- `terraform-datadog-service-monitor`: Datadog monitors for services.
+- `terraform-aws-health-notification`: AWS Health events to Slack, email or SNS.
 
 Consume a module by commit SHA, not by tag or branch:
 
