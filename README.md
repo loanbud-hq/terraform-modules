@@ -19,6 +19,10 @@ The modules below are unchanged copies of the external registry versions LoanBud
 - `terraform-kubernetes-helm-reloader`: Reloader Helm release.
 - `terraform-aws-vpc`: VPC, subnets and NAT.
 - `terraform-aws-security-group`: Security group.
+- `terraform-aws-rds`: RDS instance.
+- `terraform-aws-elasticache`: ElastiCache cluster.
+- `terraform-aws-sqs`: SQS queue with dead-letter queue.
+- `terraform-aws-ecr`: ECR repository.
 
 Consume a module by commit SHA, not by tag or branch:
 
