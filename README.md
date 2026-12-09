@@ -22,7 +22,7 @@ The modules below are unchanged copies of the external registry versions LoanBud
 - `terraform-aws-rds`: RDS instance.
 - `terraform-aws-elasticache`: ElastiCache cluster.
 - `terraform-aws-sqs`: SQS queue with dead-letter queue.
-- `terraform-aws-ecr`: ECR repository.
+- `terraform-aws-ecr`: ECR repository. Changed here: optional `tagged_keep_rules` for per tag pattern retention (default: none, so the policy is unchanged).
 - `terraform-datadog-aws-integration`: Datadog AWS integration.
 - `terraform-datadog-aws-monitor`: Datadog monitors for AWS services.
 - `terraform-datadog-monitors`: Generic Datadog monitors, used by the other monitor modules.
