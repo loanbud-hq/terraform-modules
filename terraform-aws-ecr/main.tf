@@ -18,8 +18,30 @@ resource "aws_ecr_repository" "this" {
 aws_ecr_lifecycle_policy_document defines the lifecycle rules for the ECR repository.
 This data source provides structure to manage image retention within the repository.
 It includes two rules: one to retain the last 50 images and another to remove untagged images older than one day.
+Each tagged_keep_rules entry adds a rule ahead of the keep-last-50 one, so images matching its tag pattern
+keep their own newest count no matter how many other images the repository holds.
 */
 data "aws_ecr_lifecycle_policy_document" "this" {
+  dynamic "rule" {
+    for_each = var.tagged_keep_rules
+
+    content {
+      priority    = 20 + rule.key
+      description = "keep last ${rule.value.count} ${rule.value.tag_pattern} images"
+
+      action {
+        type = "expire"
+      }
+
+      selection {
+        tag_status       = "tagged"
+        tag_pattern_list = [rule.value.tag_pattern]
+        count_type       = "imageCountMoreThan"
+        count_number     = rule.value.count
+      }
+    }
+  }
+
   rule {
     priority    = 90
     description = "keep last 50 images"

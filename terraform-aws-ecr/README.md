@@ -55,6 +55,7 @@ No modules.
 | <a name="input_name"></a> [name](#input\_name) | Name of the ECR | `string` | n/a | yes |
 | <a name="input_scan_frequency"></a> [scan\_frequency](#input\_scan\_frequency) | The frequency of the scan. Valid values: 'CONTINUOUS\_SCAN', 'SCAN\_ON\_PUSH', 'MANUAL' | `string` | `"SCAN_ON_PUSH"` | no |
 | <a name="input_scan_type"></a> [scan\_type](#input\_scan\_type) | The type of scan to run. Valid values: 'BASIC', 'ENHANCED' | `string` | `"BASIC"` | no |
+| <a name="input_tagged_keep_rules"></a> [tagged\_keep\_rules](#input\_tagged\_keep\_rules) | Per tag pattern retention, evaluated before the keep-last-50 rule. Priorities are 20 + the entry's index. | `list(object({ tag_pattern = string, count = number }))` | `[]` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to add to all resources | `map(string)` | `{}` | no |
 
 ## Outputs

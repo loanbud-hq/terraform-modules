@@ -36,3 +36,17 @@ variable "scan_frequency" {
     error_message = "Invalid scan frequency. Must be 'CONTINUOUS_SCAN', 'SCAN_ON_PUSH', or 'MANUAL'"
   }
 }
+
+variable "tagged_keep_rules" {
+  description = "Per tag pattern retention, evaluated before the keep-last-50 rule: each entry keeps the newest `count` tagged images matching `tag_pattern` (ECR wildcard, e.g. \"*-backend-hub\"). Priorities are 20 + the entry's index."
+  type = list(object({
+    tag_pattern = string
+    count       = number
+  }))
+  default = []
+
+  validation {
+    condition     = length(var.tagged_keep_rules) <= 60 && alltrue([for r in var.tagged_keep_rules : r.count >= 1 && length(trimspace(r.tag_pattern)) > 0])
+    error_message = "At most 60 rules (priorities must stay below the keep-last-50 rule at 90), each with a non-empty tag_pattern and count >= 1."
+  }
+}
